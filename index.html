@@ -29,6 +29,7 @@ h1{font:700 clamp(25px,6vw,42px)/1.15 system-ui,sans-serif;letter-spacing:.02em;
 canvas{display:block;width:min(100%,560px);height:auto;margin:auto;filter:drop-shadow(0 0 20px #ff4f9d55)}
 .caption{font:600 clamp(17px,4vw,23px) system-ui,sans-serif;color:#ffd9eb;margin:12px 0 0;text-shadow:0 0 20px #ff5caa66}
 .small{font:12px system-ui,sans-serif;color:#bda4b7;margin-top:9px}
+.future-message{display:none;max-width:620px;margin:22px auto 0;padding:17px 19px;border:1px solid #ff8ac566;border-radius:15px;background:#120d19dd;color:#ffe1ef;font:600 clamp(15px,3.8vw,21px)/1.6 system-ui,sans-serif;text-shadow:0 0 16px #ff5caa55;animation:appear 1.2s ease both}
 
 .rain-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5;display:none}
 .rain-column{position:absolute;top:-110%;width:min(22vw,230px);height:220%;display:flex;flex-direction:column;align-items:center;gap:26px;animation:codefall 18s linear infinite}
@@ -56,6 +57,7 @@ canvas{display:block;width:min(100%,560px);height:auto;margin:auto;filter:drop-s
 <canvas id="heart" width="720" height="590" aria-label="Сердце, составленное из слов любви на разных языках"></canvas>
 <div class="caption">Екатерина, это сердце — для тебя ❤️</div>
 <div class="small">Одна любовь. Тысячи слов. Одно сердце.</div>
+<div class="future-message" id="futureMessage">Я хочу видеть тебя своей женой и матерью наших детей, и чтобы ты всегда была со мной рядом. Ты моё сокровище. ❤️</div>
 </section>
 </main>
 <script>
@@ -77,6 +79,6 @@ const path=new Path2D();path.moveTo(360,505);for(let t=0;t<=Math.PI*2+.02;t+=.02
 ctx.save();ctx.clip(path);ctx.textAlign='center';ctx.textBaseline='middle';
 for(let y=95;y<510;y+=23){for(let x=85;x<635;x+=((Math.floor(y/23)%2)?112:104)){const word=words[(Math.floor(y/23)*7+Math.floor(x/100)+frame)%words.length];ctx.font=(Math.floor(y/23)%3===0?'bold 13px':'12px')+' ui-monospace,monospace';ctx.fillStyle='rgba(255,'+(125+Math.floor((x+y)%100))+','+(190+Math.floor((x+y)%60))+',.92)';ctx.shadowColor='#ff4f9d';ctx.shadowBlur=7;ctx.fillText(word,x,y)}}ctx.restore();
 ctx.strokeStyle='#ff9acb';ctx.lineWidth=3;ctx.shadowColor='#ff4f9d';ctx.shadowBlur=24;ctx.stroke(path);ctx.restore();frame++;raf=requestAnimationFrame(draw)}
-document.getElementById('accept').addEventListener('click',()=>{actions.style.display='none';document.getElementById('heartPanel').style.display='block';output.innerHTML='<span class="pink">ACCESS GRANTED</span><br>Сердце передано Екатерине ❤️';startRain();cancelAnimationFrame(raf);draw()});
+document.getElementById('accept').addEventListener('click',()=>{actions.style.display='none';document.getElementById('heartPanel').style.display='block';output.innerHTML='<span class="pink">ACCESS GRANTED</span><br>Сердце передано Екатерине ❤️';startRain();cancelAnimationFrame(raf);draw();setTimeout(()=>{document.getElementById("futureMessage").style.display="block"},5000)});
 </script>
 </body></html>
