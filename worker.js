@@ -85,7 +85,7 @@ export default {
     if (chatId && text.startsWith("/start")) {
       await telegram("sendMessage", env.BOT_TOKEN, {
         chat_id: chatId,
-        text: "Привет! 💗\\n\\nДля тебя приготовлено одно особенное послание. Нажми на кнопку ниже…",
+        text: "Привет! 💗\n\nДля тебя приготовлено одно особенное послание. Нажми на кнопку ниже…",
         reply_markup: {
           inline_keyboard: [[{
             text: "Открыть наше сердце ❤️",
@@ -96,7 +96,7 @@ export default {
       const [phrase, language] = randomLovePhrase();
       await telegram("sendMessage", env.BOT_TOKEN, {
         chat_id: chatId,
-        text: `И ещё одно признание только для тебя… 💌\\n\\n«${phrase}»\\nЯ люблю тебя на ${language} языке. ❤️`
+        text: `И ещё одно признание только для тебя… 💌\n\n«${phrase}»\nЯ люблю тебя на ${language} языке. ❤️`
       });
     }
 
@@ -104,7 +104,7 @@ export default {
       const [phrase, language] = randomLovePhrase();
       await telegram("sendMessage", env.BOT_TOKEN, {
         chat_id: chatId,
-        text: `Сегодня я хочу сказать тебе: «${phrase}»\\n\\nЭто «Я тебя люблю» на ${language} языке. ❤️\\n\\nИ на любом языке мира смысл один — я люблю тебя, Екатерина. 💗`
+        text: `Сегодня я хочу сказать тебе: «${phrase}»\n\nЭто «Я тебя люблю» на ${language} языке. ❤️\n\nИ на любом языке мира смысл один — я люблю тебя, Екатерина. 💗`
       });
     }
 
