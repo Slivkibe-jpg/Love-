@@ -1,5 +1,17 @@
 const WEBAPP_URL = "https://slivkibe-jpg.github.io/Love-/";
 
+const POSTCARD_URLS = [
+  "https://raw.githubusercontent.com/Slivkibe-jpg/Love-/main/01_graffiti.png",
+  "https://raw.githubusercontent.com/Slivkibe-jpg/Love-/main/03_luna.png",
+  "https://raw.githubusercontent.com/Slivkibe-jpg/Love-/main/04_neon_heart.png",
+  "https://raw.githubusercontent.com/Slivkibe-jpg/Love-/main/05_electric_heart.png",
+  "https://raw.githubusercontent.com/Slivkibe-jpg/Love-/main/06_pixel_heart.png"
+];
+
+function randomPostcard() {
+  return POSTCARD_URLS[Math.floor(Math.random() * POSTCARD_URLS.length)];
+}
+
 const LOVE_PHRASES = [
   ["Я тебя люблю", "Русский"], ["I love you", "Английский"],
   ["Te amo", "Испанский"], ["Je t’aime", "Французский"],
@@ -43,7 +55,7 @@ export default {
     const [phrase, language] = randomLovePhrase();
     await telegram("sendMessage", env.BOT_TOKEN, {
       chat_id: env.LOVE_CHAT_ID,
-      text: `Полночь — и ещё одно напоминание о моей любви… 💌\n\n«${phrase}»\n\nЯ люблю тебя на ${language} языке. А на любом языке мира — всем сердцем, Екатерина. ❤️`
+      text: `Полночь — и ещё одно напоминание о моей любви… 💌\n\n«${phrase}»\n\nЯ люблю тебя на ${language} языке. А на любом языке мира — всем сердцем, Катя. ❤️`
     });
   },
 
@@ -92,6 +104,12 @@ export default {
     const text = message?.text || "";
 
     if (chatId && text.startsWith("/start")) {
+      await telegram("sendPhoto", env.BOT_TOKEN, {
+        chat_id: chatId,
+        photo: randomPostcard(),
+        caption: "Я тебя люблю, Катя! ❤️💗"
+      });
+
       await telegram("sendMessage", env.BOT_TOKEN, {
         chat_id: chatId,
         text: "Привет! 💗\n\nДля тебя приготовлено одно особенное послание. Нажми на кнопку ниже…",
@@ -109,7 +127,6 @@ export default {
       });
     }
 
-
     if (chatId && text.startsWith("/id")) {
       await telegram("sendMessage", env.BOT_TOKEN, {
         chat_id: chatId,
@@ -121,7 +138,7 @@ export default {
       const [phrase, language] = randomLovePhrase();
       await telegram("sendMessage", env.BOT_TOKEN, {
         chat_id: chatId,
-        text: `Сегодня я хочу сказать тебе: «${phrase}»\n\nЭто «Я тебя люблю» на ${language} языке. ❤️\n\nИ на любом языке мира смысл один — я люблю тебя, Екатерина. 💗`
+        text: `Сегодня я хочу сказать тебе: «${phrase}»\n\nЭто «Я тебя люблю» на ${language} языке. ❤️\n\nИ на любом языке мира смысл один — я люблю тебя, Катя. 💗`
       });
     }
 
