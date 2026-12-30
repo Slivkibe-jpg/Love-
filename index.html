@@ -58,6 +58,9 @@ canvas{display:block;width:min(100%,560px);height:auto;margin:auto;filter:drop-s
 .tree-light{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--light);box-shadow:0 0 8px 3px var(--light),0 0 18px var(--light);animation:twinkle var(--speed) ease-in-out infinite alternate;animation-delay:var(--delay)}
 @keyframes twinkle{from{opacity:.25;transform:scale(.65)}to{opacity:1;transform:scale(1.45)}}
 .snowflake{position:fixed;top:-15px;z-index:1;color:#fff;pointer-events:none;text-shadow:0 0 7px #dff7ff;animation:snowfall linear infinite}
+.ice-heart{position:fixed;top:-35px;z-index:2;width:var(--heart-size);height:var(--heart-size);pointer-events:none;overflow:visible;animation:iceHeartFall var(--heart-duration) linear infinite;animation-delay:var(--heart-delay);filter:drop-shadow(0 0 5px #9deaff) drop-shadow(0 0 11px #d9f7ff88)}
+.ice-heart path{fill:none;stroke:#d9f7ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+@keyframes iceHeartFall{0%{transform:translate3d(0,-5vh,0) rotate(-12deg);opacity:0}12%{opacity:.9}85%{opacity:.8}100%{transform:translate3d(var(--heart-drift),110vh,0) rotate(24deg);opacity:0}}
 @keyframes snowfall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
 .newyear-close{position:relative;z-index:4;margin-top:18px;border:1px solid #ffffff66;background:#ffffff14;color:#fff;border-radius:999px;padding:10px 22px;font:600 13px system-ui,sans-serif;cursor:pointer}
 
@@ -91,8 +94,21 @@ document.getElementById('newyearBtn').addEventListener('click',()=>{
  const colors=['#ff3434','#ffd93d','#4de8ff','#ff62c8','#a7ff5a','#ffffff'];
  for(let i=0;i<38;i++){const light=document.createElement('i');light.className='tree-light';light.style.left=(12+Math.random()*76)+'%';light.style.top=(8+Math.random()*82)+'%';light.style.setProperty('--light',colors[i%colors.length]);light.style.setProperty('--speed',(0.45+Math.random()*1.25)+'s');light.style.setProperty('--delay',(-Math.random()*2)+'s');lights.appendChild(light)}
  for(let i=0;i<85;i++){const flake=document.createElement('i');flake.className='snowflake';flake.textContent=Math.random()>.5?'•':'❄';flake.style.left=(Math.random()*100)+'vw';flake.style.fontSize=(5+Math.random()*9)+'px';flake.style.opacity=(.35+Math.random()*.65);flake.style.setProperty('--drift',(-45+Math.random()*90)+'px');flake.style.animationDuration=(5+Math.random()*9)+'s';flake.style.animationDelay=(-Math.random()*12)+'s';newyearScreen.appendChild(flake)}
+ for(let i=0;i<24;i++){
+  const heart=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  heart.setAttribute('viewBox','0 0 32 30');heart.classList.add('ice-heart');
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d','M16 27 C13 23 3 16 3 9.5 C3 3 11 1 16 8 C21 1 29 3 29 9.5 C29 16 19 23 16 27 Z');
+  heart.appendChild(path);
+  heart.style.left=(Math.random()*100)+'vw';
+  heart.style.setProperty('--heart-size',(12+Math.random()*17)+'px');
+  heart.style.setProperty('--heart-duration',(7+Math.random()*9)+'s');
+  heart.style.setProperty('--heart-delay',(-Math.random()*15)+'s');
+  heart.style.setProperty('--heart-drift',(-35+Math.random()*70)+'px');
+  newyearScreen.appendChild(heart);
+ }
 });
-document.getElementById('newyearClose').addEventListener('click',()=>{newyearScreen.classList.remove('open');newyearScreen.querySelectorAll('.snowflake').forEach(x=>x.remove())});
+document.getElementById('newyearClose').addEventListener('click',()=>{newyearScreen.classList.remove('open');newyearScreen.querySelectorAll('.snowflake,.ice-heart').forEach(x=>x.remove())});
 
 const output=document.getElementById('output'),actions=document.getElementById('actions');
 const lines=['start infinity love','Передача сердца в руки Екатерине'];
