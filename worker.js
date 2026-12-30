@@ -1,5 +1,33 @@
 const WEBAPP_URL = "https://slivkibe-jpg.github.io/Love-/";
 
+const LOVE_PHRASES = [
+  ["Я тебя люблю", "Русский"], ["I love you", "Английский"],
+  ["Te amo", "Испанский"], ["Je t’aime", "Французский"],
+  ["Ich liebe dich", "Немецкий"], ["Ti amo", "Итальянский"],
+  ["Eu te amo", "Португальский"], ["Ik hou van jou", "Нидерландский"],
+  ["Jag älskar dig", "Шведский"], ["Jeg elsker deg", "Норвежский"],
+  ["Rakastan sinua", "Финский"], ["Kocham cię", "Польский"],
+  ["Miluji tě", "Чешский"], ["Szeretlek", "Венгерский"],
+  ["Обичам те", "Болгарский"], ["Волим те", "Сербский"],
+  ["Te iubesc", "Румынский"], ["Σ’ αγαπώ", "Греческий"],
+  ["Seni seviyorum", "Турецкий"], ["أحبك", "Арабский"],
+  ["אני אוהב אותך", "Иврит"], ["愛してる", "Японский"],
+  ["사랑해", "Корейский"], ["我爱你", "Китайский"],
+  ["ฉันรักคุณ", "Тайский"], ["Tôi yêu bạn", "Вьетнамский"],
+  ["Aku cinta kamu", "Индонезийский"], ["Mahal kita", "Филиппинский"],
+  ["Nakupenda", "Суахили"], ["Ngiyakuthanda", "Зулу"],
+  ["Aroha ahau ki a koe", "Маори"], ["მიყვარხარ", "Грузинский"],
+  ["Ես քեզ սիրում եմ", "Армянский"], ["Мен сені сүйемін", "Казахский"],
+  ["Ман туро дӯст медорам", "Таджикский"], ["Я тебе кохаю", "Украинский"],
+  ["Я цябе кахаю", "Белорусский"], ["Të dua", "Албанский"],
+  ["Aš tave myliu", "Литовский"], ["Es tevi mīlu", "Латышский"],
+  ["Mən səni sevirəm", "Азербайджанский"]
+];
+
+function randomLovePhrase() {
+  return LOVE_PHRASES[Math.floor(Math.random() * LOVE_PHRASES.length)];
+}
+
 async function telegram(method, token, body) {
   const response = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
     method: "POST",
@@ -57,13 +85,26 @@ export default {
     if (chatId && text.startsWith("/start")) {
       await telegram("sendMessage", env.BOT_TOKEN, {
         chat_id: chatId,
-        text: "Привет! 💗\n\nДля тебя приготовлено одно особенное послание. Нажми на кнопку ниже…",
+        text: "Привет! 💗\\n\\nДля тебя приготовлено одно особенное послание. Нажми на кнопку ниже…",
         reply_markup: {
           inline_keyboard: [[{
             text: "Открыть наше сердце ❤️",
             web_app: { url: WEBAPP_URL }
           }]]
         }
+      });
+      const [phrase, language] = randomLovePhrase();
+      await telegram("sendMessage", env.BOT_TOKEN, {
+        chat_id: chatId,
+        text: `И ещё одно признание только для тебя… 💌\\n\\n«${phrase}»\\nЯ люблю тебя на ${language} языке. ❤️`
+      });
+    }
+
+    if (chatId && text.startsWith("/love")) {
+      const [phrase, language] = randomLovePhrase();
+      await telegram("sendMessage", env.BOT_TOKEN, {
+        chat_id: chatId,
+        text: `Сегодня я хочу сказать тебе: «${phrase}»\\n\\nЭто «Я тебя люблю» на ${language} языке. ❤️\\n\\nИ на любом языке мира смысл один — я люблю тебя, Екатерина. 💗`
       });
     }
 
