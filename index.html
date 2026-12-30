@@ -26,7 +26,7 @@ h1{font:700 clamp(25px,6vw,42px)/1.15 system-ui,sans-serif;letter-spacing:.02em;
 .hint{font:12px system-ui,sans-serif;color:#bda4b7;margin-top:12px}
 .heart-panel{display:none;margin:28px auto 0;animation:appear 1s ease both}
 @keyframes appear{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
-canvas{display:block;width:min(100%,560px);height:auto;margin:auto;filter:drop-shadow(0 0 20px #ff4f9d55)}
+canvas{display:block;width:min(100%,560px);height:auto;margin:auto;filter:drop-shadow(0 0 9px #ff4f9d55);animation:heartNeon 3.8s ease-in-out infinite}\n@keyframes heartNeon{0%,100%{filter:drop-shadow(0 0 5px #ff4f9d55) drop-shadow(0 0 10px #ff4f9d33)}50%{filter:drop-shadow(0 0 11px #ff4f9d99) drop-shadow(0 0 20px #ff4f9d66)}}
 .caption{font:600 clamp(17px,4vw,23px) system-ui,sans-serif;color:#ffd9eb;margin:12px 0 0;text-shadow:0 0 20px #ff5caa66}
 .small{font:12px system-ui,sans-serif;color:#bda4b7;margin-top:9px}
 .future-message{display:none;max-width:620px;margin:22px auto 0;padding:17px 19px;border:1px solid #ff8ac566;border-radius:15px;background:#120d19dd;color:#ffe1ef;font:600 clamp(15px,3.8vw,21px)/1.6 system-ui,sans-serif;text-shadow:0 0 16px #ff5caa55;animation:appear 1.2s ease both}
