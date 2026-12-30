@@ -5,7 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080910">
 <title>Infinity Love — Екатерине ❤️</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js">
+const newyearScreen=document.getElementById('newyearScreen');
+document.getElementById('newyearBtn').addEventListener('click',()=>{
+ newyearScreen.classList.add('open');
+ const lights=document.getElementById('treeLights');lights.innerHTML='';
+ const colors=['#ff3434','#ffd93d','#4de8ff','#ff62c8','#a7ff5a','#ffffff'];
+ for(let i=0;i<34;i++){const light=document.createElement('i');light.className='tree-light';light.style.left=(12+Math.random()*76)+'%';light.style.top=(8+Math.random()*82)+'%';light.style.setProperty('--light',colors[i%colors.length]);light.style.setProperty('--speed',(0.45+Math.random()*1.25)+'s');light.style.setProperty('--delay',(-Math.random()*2)+'s');lights.appendChild(light)}
+ for(let i=0;i<75;i++){const flake=document.createElement('i');flake.className='snowflake';flake.textContent=Math.random()>.5?'•':'❄';flake.style.left=(Math.random()*100)+'vw';flake.style.fontSize=(5+Math.random()*9)+'px';flake.style.opacity=(.35+Math.random()*.65);flake.style.setProperty('--drift',(-45+Math.random()*90)+'px');flake.style.animationDuration=(5+Math.random()*9)+'s';flake.style.animationDelay=(-Math.random()*12)+'s';newyearScreen.appendChild(flake)}
+});
+document.getElementById('newyearClose').addEventListener('click',()=>{newyearScreen.classList.remove('open');newyearScreen.querySelectorAll('.snowflake').forEach(x=>x.remove())});
+
+</script>
 <style>
 :root{color-scheme:dark;--pink:#ff5caa;--soft:#ffc1df;--bg:#080910}
 *{box-sizing:border-box}
@@ -41,6 +52,26 @@ canvas{display:block;width:min(100%,560px);height:auto;margin:auto;filter:drop-s
 @media(max-width:520px){.rain-column{width:24vw;gap:19px}.rain-column.left{left:0}.rain-column.right{right:0}.rain-column span{padding:5px 3px;font-size:9px}.heart-panel{position:relative;z-index:1}main{position:relative;z-index:2}}
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+.newyear-launch{display:none;margin:17px auto 0}
+.newyear-btn{border:1px solid #6ee7b7;background:linear-gradient(135deg,#087a55,#14532d);color:#fff;border-radius:999px;padding:13px 28px;font:700 15px system-ui,sans-serif;box-shadow:0 0 25px #22c55e44;cursor:pointer}
+.newyear-screen{display:none;position:fixed;inset:0;z-index:20;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#153b35 0,#071b1c 55%,#030b12 100%);padding:22px 16px;align-items:center;justify-content:center;flex-direction:column}
+.newyear-screen.open{display:flex}
+.newyear-message{position:relative;z-index:3;max-width:760px;margin:0 auto 20px;color:#fff4c9;font:700 clamp(19px,4.8vw,31px)/1.5 system-ui,sans-serif;text-align:center;text-shadow:0 0 12px #facc15,0 0 28px #16a34a}
+.tree-wrap{position:relative;width:min(66vw,310px);height:min(57vh,390px);min-height:260px;display:flex;justify-content:center;align-items:flex-end;filter:drop-shadow(0 0 22px #22c55e55)}
+.tree{position:relative;width:100%;height:100%}
+.tree-part{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #087a4c;filter:drop-shadow(0 5px 4px #001c13)}
+.tree-part.one{--w:75px;--h:120px;top:3%}.tree-part.two{--w:112px;--h:145px;top:24%;border-bottom-color:#07804e}.tree-part.three{--w:150px;--h:170px;top:46%;border-bottom-color:#075c3d}
+.tree-trunk{position:absolute;bottom:0;left:calc(50% - 19px);width:38px;height:53px;background:linear-gradient(90deg,#63351e,#a45b2d,#63351e);border-radius:3px}
+.tree-star{position:absolute;z-index:2;top:-2%;left:50%;transform:translateX(-50%);font-size:42px;color:#ffe66d;text-shadow:0 0 18px #ffdc42,0 0 35px #ffb700;animation:starshine 1.4s ease-in-out infinite alternate}
+@keyframes starshine{to{transform:translateX(-50%) scale(1.25);filter:brightness(1.5)}}
+.tree-lights{position:absolute;inset:12% 13% 13%;z-index:2;pointer-events:none}
+.tree-light{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--light);box-shadow:0 0 8px 3px var(--light),0 0 18px var(--light);animation:twinkle var(--speed) ease-in-out infinite alternate;animation-delay:var(--delay)}
+@keyframes twinkle{from{opacity:.25;transform:scale(.65)}to{opacity:1;transform:scale(1.45)}}
+.snowflake{position:fixed;top:-15px;z-index:1;color:#fff;pointer-events:none;text-shadow:0 0 7px #dff7ff;animation:snowfall linear infinite}
+@keyframes snowfall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+.newyear-close{position:relative;z-index:4;margin-top:18px;border:1px solid #ffffff66;background:#ffffff14;color:#fff;border-radius:999px;padding:10px 22px;font:600 13px system-ui,sans-serif;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -53,6 +84,7 @@ canvas{display:block;width:min(100%,560px);height:auto;margin:auto;filter:drop-s
 <div class="output" id="output" aria-live="polite"></div>
 <div class="actions" id="actions"><button class="accept" id="accept">Принять ❤️</button><div class="hint">Нажми, чтобы получить послание</div></div>
 </section>
+<div class="newyear-launch" id="newyearLaunch"><button class="newyear-btn" id="newyearBtn">Новый год 🎄</button></div>
 <section class="heart-panel" id="heartPanel">
 <canvas id="heart" width="720" height="590" aria-label="Сердце, составленное из слов любви на разных языках"></canvas>
 <div class="caption">Екатерина, это сердце — для тебя ❤️</div>
@@ -60,12 +92,13 @@ canvas{display:block;width:min(100%,560px);height:auto;margin:auto;filter:drop-s
 <div class="future-message" id="futureMessage">Я хочу видеть тебя своей женой и матерью наших детей, и чтобы ты всегда была со мной рядом. Ты моё сокровище. ❤️</div>
 </section>
 </main>
+<section class="newyear-screen" id="newyearScreen" aria-label="Новогоднее поздравление"><div class="newyear-message">Я хочу быть твоим новогодним подарком и ты для меня самый лучший подарок в этом году ❤️</div><div class="tree-wrap"><div class="tree"><div class="tree-star">★</div><div class="tree-part one"></div><div class="tree-part two"></div><div class="tree-part three"></div><div class="tree-lights" id="treeLights"></div><div class="tree-trunk"></div></div></div><button class="newyear-close" id="newyearClose">Вернуться ❤️</button></section>
 <script>
 const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand()}
 const output=document.getElementById('output'),actions=document.getElementById('actions');
 const lines=['start infinity love','Передача сердца в руки Екатерине'];
 let line=0,pos=0;
-function typeNext(){if(line>=lines.length){output.insertAdjacentHTML('beforeend','<span class="cursor"></span>');actions.style.display='block';return}
+function typeNext(){if(line>=lines.length){output.insertAdjacentHTML('beforeend','<span class="cursor"></span>');actions.style.display='block';document.getElementById('newyearLaunch').style.display='block';return}
 if(pos===0&&line>0)output.appendChild(document.createElement('br'));
 const span=document.createElement('span');span.className=line===0?'':'pink';output.appendChild(span);
 const tick=()=>{if(pos<lines[line].length){span.textContent+=lines[line][pos++];setTimeout(tick, line===0?78:55)}else{line++;pos=0;setTimeout(typeNext,650)}};tick()}
