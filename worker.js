@@ -17,6 +17,19 @@ export default {
       return new Response("Infinity Love bot is running ❤️", { status: 200 });
     }
 
+    if (request.method === "GET" && url.pathname === "/setup") {
+      if (!env.BOT_TOKEN || !env.TELEGRAM_WEBHOOK_SECRET) {
+        return new Response("Worker secrets are not configured", { status: 500 });
+      }
+      const webhookUrl = `${url.origin}/telegram`;
+      const result = await telegram("setWebhook", env.BOT_TOKEN, {
+        url: webhookUrl,
+        secret_token: env.TELEGRAM_WEBHOOK_SECRET,
+        allowed_updates: ["message"]
+      });
+      return Response.json({ webhook: webhookUrl, telegram: result });
+    }
+
     if (request.method !== "POST" || url.pathname !== "/telegram") {
       return new Response("Not found", { status: 404 });
     }
