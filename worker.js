@@ -38,6 +38,15 @@ async function telegram(method, token, body) {
 }
 
 export default {
+  async scheduled(controller, env, ctx) {
+    if (!env.BOT_TOKEN || !env.LOVE_CHAT_ID) return;
+    const [phrase, language] = randomLovePhrase();
+    await telegram("sendMessage", env.BOT_TOKEN, {
+      chat_id: env.LOVE_CHAT_ID,
+      text: `Полночь — и ещё одно напоминание о моей любви… 💌\n\n«${phrase}»\n\nЯ люблю тебя на ${language} языке. А на любом языке мира — всем сердцем, Екатерина. ❤️`
+    });
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url);
 
@@ -97,6 +106,14 @@ export default {
       await telegram("sendMessage", env.BOT_TOKEN, {
         chat_id: chatId,
         text: `И ещё одно признание только для тебя… 💌\n\n«${phrase}»\nЯ люблю тебя на ${language} языке. ❤️`
+      });
+    }
+
+
+    if (chatId && text.startsWith("/id")) {
+      await telegram("sendMessage", env.BOT_TOKEN, {
+        chat_id: chatId,
+        text: `ID этого чата: ${chatId}\n\nСкопируй число и добавь его в Cloudflare Worker → Settings → Variables and Secrets как LOVE_CHAT_ID. Не отправляй его сюда.`
       });
     }
 
